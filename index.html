@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d0b"><meta name="description" content="Football AI Predictor - تحلیل آماری فوتبال">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><title>Football AI Predictor</title>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">⚽</div><div><b>FOOTBALL AI</b><small>PREDICTOR PRO</small></div></div>
+  <span class="status"><i></i> موتور تحلیل آماده</span>
+</header>
+<main>
+<section class="hero">
+  <p class="eyebrow">SMART MATCH ANALYSIS</p><h1>تحلیل مسابقه</h1>
+  <p class="muted">آمار دو تیم را وارد کن تا احتمال‌های آماری محاسبه شوند.</p>
+</section>
+<section class="panel">
+  <label for="league">لیگ مسابقه</label>
+  <select id="league"><option>Serie A</option><option>Premier League</option><option>La Liga</option><option>Bundesliga</option><option>Champions League</option><option>Ligue 1</option><option>سایر</option></select>
+  <div class="teams">
+    <div><label for="home">تیم میزبان</label><input id="home" placeholder="مثلاً Juventus" value="Juventus"></div>
+    <div class="vs">VS</div>
+    <div><label for="away">تیم میهمان</label><input id="away" placeholder="مثلاً Inter" value="Inter"></div>
+  </div>
+  <div class="section-head"><h2>میانگین گل در هر بازی</h2><span class="tag">ورودی آماری</span></div>
+  <p class="hint">برای نتیجه معنادار، آمار واقعی ۵ تا ۱۰ بازی اخیر را وارد کن.</p>
+  <div class="stats-grid">
+    <div class="statbox"><label for="hgf">گل زده میزبان</label><input id="hgf" type="number" min="0" max="6" step=".1" value="1.7"></div>
+    <div class="statbox"><label for="hga">گل خورده میزبان</label><input id="hga" type="number" min="0" max="6" step=".1" value="0.9"></div>
+    <div class="statbox"><label for="agf">گل زده میهمان</label><input id="agf" type="number" min="0" max="6" step=".1" value="1.4"></div>
+    <div class="statbox"><label for="aga">گل خورده میهمان</label><input id="aga" type="number" min="0" max="6" step=".1" value="1.1"></div>
+  </div>
+  <button id="analyze" class="primary">✦ تحلیل آماری مسابقه</button>
+  <p class="tiny">این نسخه هنوز به سرویس زنده نتایج متصل نیست؛ اعداد بالا نمونه‌اند و باید با آمار واقعی جایگزین شوند.</p>
+</section>
+<section id="results" class="results hidden">
+  <div class="section-head"><h2>خروجی مدل</h2><span class="tag green">محاسبه‌شده</span></div>
+  <div class="matchline"><b id="homeName">میزبان</b><div class="score" id="score">- : -</div><b id="awayName">میهمان</b></div>
+  <div class="prob-grid">
+    <div class="prob"><small>برد میزبان</small><strong id="pHome">--%</strong></div>
+    <div class="prob"><small>مساوی</small><strong id="pDraw">--%</strong></div>
+    <div class="prob"><small>برد میهمان</small><strong id="pAway">--%</strong></div>
+  </div>
+  <h3>بازارهای گل</h3>
+  <div class="metric"><span>بیشتر از ۱.۵ گل</span><b id="over15">--</b></div>
+  <div class="metric"><span>بیشتر از ۲.۵ گل</span><b id="over25">--</b></div>
+  <div class="metric"><span>گل‌زنی هر دو تیم</span><b id="btts">--</b></div>
+  <div class="metric"><span>میانگین گل مورد انتظار</span><b id="xg">--</b></div>
+  <div class="notice"><b>توضیح:</b> این محاسبه با مدل ساده پواسون و داده‌های واردشده انجام می‌شود؛ تضمین نتیجه نیست و جایگزین اطلاعات زنده، ترکیب، مصدومیت و مدل آموزش‌دیده نیست.</div>
+</section>
+<section class="panel api">
+  <div class="section-head"><h2>اتصال اطلاعات خودکار</h2><span class="tag">مرحله بعد</span></div>
+  <p class="muted">برای دریافت خودکار مسابقات، نتایج و آمار تیم‌ها باید اپ را به API فوتبال وصل کنیم. کلید API را داخل کد عمومی قرار نمی‌دهیم؛ اتصال امن باید از یک سرویس واسط انجام شود.</p>
+</section>
+</main>
+<footer>FOOTBALL AI PREDICTOR <span>نسخه آزمایشی ۰.۱</span></footer>
+<script src="app.js"></script>
+</body></html>
